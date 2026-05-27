@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>1 Уровень</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/levels.css">
+    <link rel="stylesheet" href="/css/book.css">
+
+</head>
+<audio id="flipSound" src="/audio/page-flip.mp3" preload="auto"></audio>
+<body>
+
+    <div id="boss" userName="{{ user.username }}">
+        <img src="/images/eldran.png" alt="Eldran" id="eldran">
+        <div>
+            [ АРХИМАГ ЭЛДРАН ]
+        </div>
+    </div>
+
+    <div id="dialogue"></div>
+
+    <p><b>LEVEL 1: МАГИЯ ИМЕН</b></p>
+
+    <p>
+        ЗАДАНИЕ:<br>
+        Расскажи архимагу о себе<br>
+        Выведи: "Меня зовут {{ user.username}}, мне 18"<br>
+        ПОДСКАЗКА: Используй console.log
+    </p>
+
+    <textarea id="code" readonly placeholder="Твори свою магию здесь..."></textarea>
+
+    <button onclick="runCode()">CAST</button>
+
+    <div id="result"></div>
+    <div id="start-screen">КЛИКНИ ЧТОБЫ НАЧАТЬ</div>
+
+    <button id="bookBtn" onclick="openBook()">📖 Книга</button>
+
+    <div id="bookModal">
+        <div id="book">
+
+            <div class="page" id="leftPage"></div>
+            <div class="page" id="rightPage"></div>
+
+            <div class="book-nav">
+                <button onclick="prev()">←</button>
+                <button onclick="closeBook()">✖</button>
+                <button onclick="next()">→</button>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        document.getElementById("start-screen").addEventListener("click", () => {
+            document.getElementById("start-screen").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("start-screen").style.display = "none";
+            }, 300);
+        });
+    </script>
+    <script src="/scripts/level1.js"></script>
+</body>
+
+</html>

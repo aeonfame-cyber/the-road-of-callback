@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Press Start 2P', monospace;
+            margin: 0;
+        }
+        .form{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 260px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            gap: 20px;
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .title {
+            font-size: 14px;
+        }
+
+        .line {
+            width: 120px;
+            height: 4px;
+            background: #aaa;
+        }
+
+        input {
+            width: 240px;
+            padding: 12px;
+            background: #111;
+            border: 4px solid #888;
+            color: #fff;
+            font-family: inherit;
+            font-size: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #cfcfcf;
+            border: 4px solid #fff;
+            color: #000;
+            cursor: pointer;
+            font-size: 10px;
+            box-shadow: 6px 6px 0 #444;
+        }
+
+        button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0 #444;
+        }
+
+        .link {
+            color: #aaa;
+            font-size: 10px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- REGISTER -->
+        <div id="register" class="form">
+            <div class="title">РЕГИСТРАЦИЯ</div>
+            <div class="line"></div>
+
+            <input id="username" placeholder="ЛОГИН">
+            <input id="password" type="password" placeholder="ПАРОЛЬ">
+            <input id="passwordRepeat" type="password" placeholder="ПОВТОР ПАРОЛЯ">
+
+            <button onclick="auth('register')">СОЗДАТЬ АККАУНТ</button>
+
+            <div class="link" onclick="switchForm('login')">УЖЕ ЕСТЬ АККАУНТ?</div>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="login"  class="hidden" >
+            <div class="title">АВТОРИЗАЦИЯ</div>
+            <div class="line"></div>
+
+            <input id="nameLogin" placeholder="ЛОГИН">
+            <input id="passwordLogin" type="password" placeholder="ПАРОЛЬ">
+
+            <button onclick="auth('login')">ВОЙТИ</button>
+
+            <div class="link" onclick="switchForm('login')">НЕТ АККАУНТА?</div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchForm(target) {
+            document.getElementById('register').classList.add('hidden');
+            document.getElementById('login').classList.add('hidden');
+            document.getElementById('login').classList.add('form');
+            document.getElementById('register').classList.add('form');
+
+            document.getElementById(target).classList.remove('hidden');
+            document.getElementById(target).classList.add('form')
+        }
+        function auth(target) {
+            if (target == 'register') {
+
+                const username = document.getElementById('username')
+                const password = document.getElementById('password')
+                fetch('auth/API/register/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username.value,
+                        password: password.value
+                    })
+                }).then((answer) => {
+                    document.location = '/'
+                })
+            } else {
+                const username = document.getElementById('nameLogin')
+                const password = document.getElementById('passwordLogin')
+                fetch('auth/API/login/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username.value,
+                        password: password.value
+                    })
+                }).then((answer) => {
+                    document.location = '/'
+                })
+            }
+        }
+    </script>
+
+</body>
+
+</html>

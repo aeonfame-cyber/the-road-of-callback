@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>2 Уровень</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/levels.css">
+    <link rel="stylesheet" href="/css/book.css">
+</head>
+
+<body>
+
+    <div id="boss" userName="{{ user.username }}">
+
+        <img src="/images/kael.png" alt="kael" id="eldran">
+
+        <div>
+            [ СТРАЖ ВОРОТ КАЭЛЬ ]
+        </div>
+
+    </div>
+
+    <div id="dialogue"></div>
+
+    <p>
+        ЗАДАНИЕ:<br><br>
+
+        СОЗДАЙ переменную age = 18<br>
+        ИСПОЛЬЗУЙ if<br><br>
+
+        IF age >= 18<br>
+        ВЫВЕДИ:<br><br>
+
+        "ДОСТУП РАЗРЕШЕН"
+    </p>
+
+    <textarea id="code" readonly></textarea>
+
+    <button onclick="runCode()">
+        CAST
+    </button>
+
+    <div id="result"></div>
+    <div id="start-screen">КЛИКНИ ЧТОБЫ НАЧАТЬ</div>
+
+    <button id="bookBtn" onclick="openBook()">📖 Книга</button>
+
+    <div id="bookModal">
+        <div id="book">
+
+            <div class="page" id="leftPage"></div>
+            <div class="page" id="rightPage"></div>
+
+            <div class="book-nav">
+                <button onclick="prev()">←</button>
+                <button onclick="closeBook()">✖</button>
+                <button onclick="next()">→</button>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        document.getElementById("start-screen").addEventListener("click", () => {
+            document.getElementById("start-screen").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("start-screen").style.display = "none";
+            }, 300);
+        });
+    </script>
+    <script src="/scripts/level2.js"></script>
+
+</body>
+
+</html>

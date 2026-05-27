@@ -1,0 +1,179 @@
+#bookModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+}
+
+#book {
+    width: 850px;
+    height: 450px;
+    perspective: 2000px;
+    position: relative;
+}
+
+.page {
+    width: 50%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    background: #000;
+    border: 1px solid #444;
+    padding: 25px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    transition: transform 0.8s ease;
+}
+
+/* левая / правая */
+#leftPage {
+    left: 0;
+    transform-origin: right;
+}
+
+#rightPage {
+    right: 0;
+    transform-origin: left;
+}
+
+/* flip */
+.flipped-left {
+    transform: rotateY(-180deg);
+}
+
+.flipped-right {
+    transform: rotateY(180deg);
+}
+
+/* кнопки */
+.book-nav {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+#book {
+    width: 860px;
+    height: 460px;
+    position: relative;
+    display: flex;
+    perspective: 2200px;
+
+    /* 📖 ОБЪЁМ КНИГИ */
+    background: #0a0a0a;
+    border-radius: 6px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 2px #333;
+}
+
+/* 📚 КОРЕШОК КНИГИ */
+#book::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 18px;
+    height: 100%;
+    transform: translateX(-50%);
+    background: linear-gradient(to right,
+            #000 0%,
+            #1a1a1a 30%,
+            #333 50%,
+            #1a1a1a 70%,
+            #000 100%);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+    z-index: 5;
+}
+
+.page {
+    width: 50%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(to bottom right, #050505, #000);
+    overflow: hidden;
+}
+
+/* левая */
+#leftPage {
+    left: 0;
+    z-index: 1;
+}
+
+/* правая */
+#rightPage {
+    right: 0;
+    transform-origin: left center;
+    /* 🔥 ключевой момент */
+    z-index: 2;
+}
+
+/* 🔥 ПАДЕНИЕ ПРАВОЙ СТРАНИЦЫ НА ЛЕВУЮ */
+.turn-page {
+    animation: turnPage 0.6s ease forwards;
+    transform-style: preserve-3d;
+}
+
+@keyframes turnPage {
+    0% {
+        transform: rotateY(0deg);
+        z-index: 10;
+    }
+
+    100% {
+        transform: rotateY(-180deg);
+        z-index: 0;
+    }
+}
+
+/* возврат */
+.turn-back {
+    animation: turnBack 0.6s ease forwards;
+}
+
+@keyframes turnBack {
+    0% {
+        transform: rotateY(-180deg);
+        z-index: 0;
+    }
+
+    100% {
+        transform: rotateY(0deg);
+        z-index: 10;
+    }
+}
+
+/* кнопки */
+.book-nav {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 18px;
+    z-index: 10;
+}
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 9999;
+}
